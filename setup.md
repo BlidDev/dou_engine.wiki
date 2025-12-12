@@ -1,11 +1,11 @@
 # Setting up Dou
 
-This tutorial will focus on how you can download and use DouEngine in your project, if you're interested on how to write your first project [check out this tutorial](first_project.md).
+This tutorial will focus on how you can download and use DouEngine in your project, if you're interested on how to write your first project [check out this tutorial](first_project).
 
 
 In order to include Dou in your project you can do either of three options:
 
-### Downloading the pre-built binaries
+### Downloading the pre-built binariesss
 If you don't care about updating Dou or just want to keep things simpler, check out the [release page]() and download and include the correct binaries for your system.
 
 
@@ -79,4 +79,4 @@ Here are the step to do it:
 
 ---
 ## Next Step
-Check out the [next tutorial](first_project.md) to learn how to make something interesting using Dou.
+Check out the [next tutorial](first_project) to learn how to make something interesting using Dou.
