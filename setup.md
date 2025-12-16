@@ -5,7 +5,7 @@ This tutorial will focus on how you can download and use DouEngine in your proje
 
 In order to include Dou in your project you can do either of three options:
 
-### Downloading the pre-built binariesss
+### Downloading the pre-built binaries
 If you don't care about updating Dou or just want to keep things simpler, check out the [release page]() and download and include the correct binaries for your system.
 
 
@@ -66,6 +66,44 @@ target_precompile_headers(${NAME} PRIVATE ${HEADER_FILES}) #
 target_link_libraries(${NAME} PRIVATE OpenGL::GL engine)
 ```
 
+<br>
+Here's example for a minimal project that utilizes Dou: 
+
+```cmake
+cmake_minimum_required(VERSION 3.9)
+project(TestProj)
+
+
+set(CMAKE_CXX_STANDARD 20)
+
+add_subdirectory("vendor/dou_engine")
+set(OpenGL_GL_PREFERENCE GLVND)
+find_package(OpenGL)
+
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
+
+
+file(GLOB SRC src/*.cpp)
+add_executable(test_proj ${SRC})
+
+
+target_include_directories(test_proj PRIVATE
+    "include"
+    "vendor/dou_engine/engine/include"
+    "vendor/dou_engine/vendor/glfw/include" 
+    "vendor/dou_engine/vendor/glad/include" 
+    "vendor/dou_engine/vendor/glm"          
+)
+
+set(HEADER_FILES PRIVATE                                   
+    "vendor/dou_engine/engine/include/engine.h"            
+)                                                          
+
+target_precompile_headers(test_proj PRIVATE ${HEADER_FILES}) 
+
+
+target_link_libraries(test_proj PRIVATE ${OPENGL_LIBRARIES} engine)
+```
 
 ### Placing your project in Dou's repo (not recommended)
 While not recommended long term. Dou does support making your project directly on the on the repo's root. This becomes useful in case you don't want anything fancy and just test out stuff in a "burner project".
