@@ -3,4 +3,4 @@ Here you'll (hopefully) find everything you need to know about Dou. If by any ch
 
 ## Table of contents:
 - ### Getting started
-    - [Adding Dou to your project](setup.md)
+    - [Adding Dou to your project](Setup)
