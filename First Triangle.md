@@ -534,7 +534,7 @@ So, after doing allllll of that we can see this result being shown
 ![first_window](screenshots/first_triangle_final)
 
 #### Stuck?
-Here's all [the code](code/first_triangle) shown in this tutorial, take a look!
+Here's all [the code](code/first_triangle/src/main.cpp) shown in this tutorial, take a look!
 
 ---
-Nice isn't it? Well, not really, so let's ramp things up with a [FPS controller](<FPS controller>).
+Nice isn't it? Well, not really, so let's ramp things up with a [FPS controller](<FPS Controller>).
