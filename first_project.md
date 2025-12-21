@@ -16,7 +16,7 @@ DouEngine as a library has it's own entry point, meaning `int main()` is being h
 So create a `game/src/main.cpp` and add the following functions:
 
 ```cpp
-// main.cpp
+// src/main.cpp
 
 int engine::on_start(engine::SceneManager* manager) {
 
@@ -74,7 +74,7 @@ Ok, great, now let's implement them:
 ```C++
 // test_scene.cpp
 
-#include "tscene.h"
+#include "test_scene.h"
 
 TestScene::TestScene() : Scene("Test"){
 

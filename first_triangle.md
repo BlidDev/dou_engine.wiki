@@ -50,9 +50,9 @@ Now that's a lot of new stuff so let's break it down:
 Before we can enjoy our beautiful window we need to change our `Test Scene` code:
 
 ```C++
-// test_scene.cpp
+// src/test_scene.cpp
 
-#include "tscene.h"
+#include "test_scene.h"
 
 TestScene::TestScene() : Scene("Test"){
 
@@ -216,7 +216,6 @@ make_default_ubos(manager);
 
 
 // Mesh setup
-
 manager->register_mesh("triangle",engine::MeshBuilder()
                        .vertices(engine::P_TRIANGLE, engine::P_TRIANGLE_S));
 
@@ -240,7 +239,7 @@ Dou is an Entity Component System based engine and uses EnTT to achieve that. Th
 So let's add the triangle entity:
 
 ```Cpp
-// test_scene.cpp
+// src/test_scene.cpp
 
 void TestScene::on_create() {
     engine::DU_INFO("Hello!");
@@ -270,3 +269,248 @@ The code is pretty self explanatory but will go over what's happening:
 
 * Finally, we do the same thing but with `ModelComp` whose constructor needs a `Mesh` object (so let's call `get_mesh` in order to retrieve the cached value) and a `Material` one, which we can building using, you guessed it, the `MaterialBuilder`.
 
+
+Ok, great, the triangle entity is pretty much set up, so the only thing left to do is
+
+
+### Setting up a viewer entity
+
+If we want to actually draw our triangle we'd need to use Dou's OpenGL renderer, and it requires us to have a viewer entity with both a `TransformComp` and a `CameraComp`. So let's do that.
+
+First thing first let's add a member variable in our `TestScene` class so we can store the entity reference between function calls. 
+
+```C++
+// include/test_scene.h
+class TestScene : public engine::Scene {
+...
+private:
+    bool close; 
+    engine::Entity player;
+}
+```
+
+And let's create an entity for it in `test_scene.cpp`:
+
+```C++
+
+void TestScene::on_create() {
+...
+    player = create_entity();
+    player.add_component<engine::TransformComp>(engine::TransformBuilder()
+            .position({0.0,0.0, -1.0f})
+            );
+}
+```
+
+Cool, now let's add a camera component.
+
+### The camera component
+The basics of constructing a camera are pretty simple:
+
+```C++
+player.add_component<engine::CameraComp>(engine::CameraBuilder()
+        .projection_mode(engine::CameraProjection::Perspective)
+        .target({0.0, 0.0, 1.0f})
+        .fovy(90.0f)
+        .build()
+        );
+```
+
+However if we'd try to run the code now we'd get the following error:
+> <span style="color:red">[TIME] ENGINE: framebuffer_size not called before building CameraComp</span>
+
+This happens because every `CameraComp` stores an inner OpenGL framebuffer+texture. So knowing that we need to tell Dou how big the texture should be, which in this case is just the window size.
+
+``` C++
++auto size = manager->main_window.size();
+ player.add_component<engine::CameraComp>(engine::CameraBuilder()
+         .projection_mode(engine::CameraProjection::Perspective)
+         .target({0.0, 0.0, 1.0f})
+         .fovy(90.0f)
++++++++++.framebuffer_size(size.x, size.y)
+         .build()
+         );
+```
+
+Ok, last thing, we need to call `CameraBuilder::present_shader`. Because we're storing a texture on every camera it is also necessary to tell OpenGL _how_ we want to present it on a mesh, i.e. a shader. This is how we can do post processing but for now we'll keep things simple. 
+
+First let's write a `res/camera_present.glsl`
+
+```GLSL
+@VERTEX
+#version 330 core
+layout (location = 0) in vec3 aPos;
+layout (location = 1) in vec2 aTex;
+
+layout (std140) uniform Matrices{
+    mat4 projection;
+    mat4 view;
+};
+
+uniform mat4 model;
+uniform float ratio;
+
+out vec2 tex_coord;
+void main() {  
+
+    vec4 pos = model * vec4(aPos,1.0);
+    pos.x /= ratio;
+	gl_Position = pos;
+    tex_coord = aTex;
+}
+
+
+
+@FRAGMENT
+#version 330 core
+out vec4 frag_color;
+
+in vec2 tex_coord;
+
+uniform sampler2D texture_sample;
+
+void main() {
+    frag_color = texture(texture_sample, tex_coord);
+}
+
+```
+
+Nothing new here really besides the Dou built in `uniform ratio` representing the screen width to height ratio. We're passing this raw variable so we don't have to use the `projection` and `view` matrices which in this case are kind of an overkill.
+
+Now let's register it:
+```C++
+// src/main.cpp
+int engine::on_start(engine::SceneManager* manager) {
+...
+    // Shader setup
+    manager->register_shader("res/basic.glsl");
+    manager->register_shader("res/camera_present.glsl");
+    make_default_ubos(manager);
+...
+}
+```
+
+And we can finally attach it to `player`:
+
+```C++
+auto size = manager->main_window.size();
+player.add_component<engine::CameraComp>(engine::CameraBuilder()
+        .projection_mode(engine::CameraProjection::Perspective)
+        .target({0.0, 0.0, 1.0f})
+        .fovy(90.0f)
+        .framebuffer_size(size.x, size.y)
+------> .present_shader(get_shader("camera_present.glsl"))
+        .build()
+        );
+```
+
+
+<br>
+<br>
+
+With that done, the entities are ready to go, all that's left is to call the OpenGL renderer.
+
+
+### The OpenGL renderer
+As mentioned before, Dou uses OpenGL as it's rendering API at the moment. So in order to render our scene correctly we first need to change `TestScene::on_update`:
+
+```C++
+void TestScene::on_update(float dt) {
+    close = engine::is_key_pressed(GLFW_KEY_ESCAPE);
+
+
+    glm::vec2 view_size = manager->main_window.size();
+    draw_to_camera(manager->render_data, view_size, player, registry, &s_render_data);
+
+    manager->main_window.swap_and_poll();
+}
+```
+
+We basically changed 2 major things:
+
+1. We no longer call `clear_buffers` manually, because it's handled by `draw_to_camera`
+
+2. We're calling `draw_to_camera`, this functions draws the camera perspective to the inner camera texture, essentially updating the camera buffer.
+
+<br>
+
+**`draw_to_camera` takes 6 arguments while the 2 last ones are optional:**
+
+1. A `RederData` object -> our manager's one.
+2. Current viewport size - in this case the window size.
+
+
+3. The viewer entity - has to have both a `CameraComp` and a `TransformComp`.
+
+4. The scenes inner EnTT `registery`.
+
+5. A `SceneRenderData` object (default value = `nullptr`) - our built in `s_render_data`.
+
+6. `external_clear`: Whether we want to call `clear_buffers` outside/before this function - `false` by default.
+
+<br>
+
+Finally, the last thing left to do is to actually display our camera buffer:
+
+```C++
+void TestScene::on_update(float dt) {
+    close = engine::is_key_pressed(GLFW_KEY_ESCAPE);
+
+
+    glm::vec2 view_size = manager->main_window.size();
+    draw_to_camera(manager->render_data, view_size, player, registry, &s_render_data);
+--->present_camera(player, CAMERA_MESH);
+
+    manager->main_window.swap_and_poll();
+}
+```
+
+Now you're probably asking what's `CAMERA_MESH`, it's the essentially the mesh we want to paint our camera texture onto, or which VAO to bind in OpenGL terms.
+
+So we need to register a new mesh for our camera:
+
+```C++
+// src/main.cpp
+
+int engine::on_start(engine::SceneManager* manager) {
+...
+    // Mesh setup
+    manager->register_mesh("triangle",engine::MeshBuilder()
+            .vertices(engine::P_TRIANGLE, engine::P_TRIANGLE_S));
+
+--->manager->register_mesh("quad_tex", /* TODO */);
+...
+}
+
+```
+
+As you can see we still didn't actually passed any `Mesh` data into `register_mesh`, that's because this time we want to create an `.sff` mesh file instead of using Dou's very limited built in vertex data.
+
+So let's create a `res/quad_tex.sff` and write the data like so:
+
+```python
+@NAME
+quad_tex
+@FORMAT
+POS TEX
+
+@VERTICES
+ 0.5  0.5 0.0 1.0 1.0
+ 0.5 -0.5 0.0 1.0 0.0
+-0.5 -0.5 0.0 0.0 0.0
+-0.5  0.5 0.0 0.0 1.0
+
+@INDICES
+0 1 3    
+1 2 3     
+```
+
+This file describes a super simple quad with texture coordinates. After adding that we just need to change our function calls to:
+
+```C++
+// src/main.cpp
+manager->register_mesh("quad_tex", mesh_from_file("res/quad_tex.sff"));
+
+// src/test_scene.cpp
+present_camera(player, get_mesh("quad_tex"));
+```
