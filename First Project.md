@@ -49,7 +49,7 @@ To create a scene we just need to define a new struct that derives from `engine:
 
 ```C++
 // test_scene.h
-
+#pragma once
 #include <engine.h>
 
 class TestScene : public engine::Scene {

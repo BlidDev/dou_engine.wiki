@@ -284,6 +284,7 @@ First thing first let's add a member variable in our `TestScene` class so we can
 
 ```C++
 // include/test_scene.h
+#pragma once
 class TestScene : public engine::Scene {
 ...
 private:
