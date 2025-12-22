@@ -171,7 +171,7 @@ Here's the full code in case something didn't work out:
 └ [`quad_tex.sff`](code/first_triangle/res/quad_tex.sff)\
 **src**\
 ├ [`main.cpp`](code/fps_controller/src/main.cpp)\
-└ [`test_scene.cpp`](code/fps_controller/src/test_scene.cpp)
+└ [`test_scene.cpp`](code/fps_controller/src/test_scene.cpp)\
 └ [`fps_ctrl.cpp`](code/fps_controller_native/src/fps_ctrl.cpp)
 
 
