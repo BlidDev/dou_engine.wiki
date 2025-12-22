@@ -534,7 +534,17 @@ So, after doing allllll of that we can see this result being shown
 ![first_window](screenshots/first_triangle_final)
 
 #### Stuck?
-Here's all [the code](code/first_triangle/src/main.cpp) shown in this tutorial, take a look!
+Feel free to check out the full app code:
+
+**include**\
+└ [`test_scene.h`](code/first_triangle/include/test_scene.h)\
+**res**\
+├ [`basic.glsl`](code/first_triangle/res/basic.glsl)\
+├ [`camera_present.glsl`](code/first_triangle/res/camera_present.glsl)\
+└ [`quad_tex.sff`](code/first_triangle/res/quad_tex.sff)\
+**src**\
+├ [`main.cpp`](code/first_triangle/src/main.cpp)\
+└ [`test_scene.cpp`](code/first_triangle/src/test_scene.cpp)
 
 ---
 Nice isn't it? Well, not really, so let's ramp things up with a [FPS controller](<FPS Controller>).
