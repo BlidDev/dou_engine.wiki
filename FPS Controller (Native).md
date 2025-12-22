@@ -124,11 +124,9 @@ void TestScene::on_create() {
 }
 ```
 
-Notice how when constructing it we pass the parent entity `UUID`. After doing that we just call the `add` member function of the `LuaActionComp` object reference returned from `add_component`.
-
 Ok, it's now just a matter of
 
-### Calling the lua scripts runtime functions
+### Calling the actions runtime functions
 Just like any other work with entities and components we need to call a system function that goes over all the entities matching the component requirements:
 
 ```C++
