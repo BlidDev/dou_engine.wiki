@@ -3,4 +3,7 @@ Here you'll (hopefully) find everything you need to know about Dou. If by any ch
 
 ## Table of contents:
 - ### Getting started
-    - [Adding Dou to your project](Setup)
+    - [Setting up Dou](Setup)
+    - [Running your first app](<First Project>)
+    - [Rendering a triangle](<First Triangle>)
+    - [Adding FPS controls (Lua)](<FPS Controller>)
