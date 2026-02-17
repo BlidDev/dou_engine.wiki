@@ -17,15 +17,12 @@ end
 
 
 function on_update(dt)
-    -- refresh target
-    update_camera_target(cam, trans:position());
-
     -- get input
     local f = is_key(util.KeyboardKey.W) - is_key(util.KeyboardKey.S)
     local r = is_key(util.KeyboardKey.D) - is_key(util.KeyboardKey.A)
     local u = is_key(util.KeyboardKey.E) - is_key(util.KeyboardKey.Q)
 
-    local sensi = 2.0
+    local sensi = 4.0
     local mouse_delta = get_mouse_delta() * -dt * sensi
 
 
@@ -38,12 +35,10 @@ function on_update(dt)
 
 
     -- handle input
-    if captured then handle_mouse_delta(cam, trans:position(), mouse_delta, true) end
+    if captured then handle_mouse_delta(cam, mouse_delta, true) end
 
-
-    -- we could also just use get_forward but I prefer it flat
-    local forward = get_flat_forward(cam.target, trans:position())
-    local right   = get_right(cam.target, trans:position(), cam.up)
+    local forward = get_camera_flat_forward(cam)
+    local right   = get_camera_right(cam)
 
     local move = (forward * f) + (right * r) + (cam.up * u)
     local speed = 3.0

@@ -313,8 +313,9 @@ The basics of constructing a camera are pretty simple:
 
 ```C++
 player.add_component<engine::CameraComp>(engine::CameraBuilder()
+        .pitch(0.0f) // degrees - wraps around -180° - 180°
+        .yaw(90.0f) // degrees - wraps around 0° - 360°
         .projection_mode(engine::CameraProjection::Perspective)
-        .target({0.0, 0.0, 1.0f})
         .fovy(90.0f)
         .build()
         );
@@ -329,7 +330,8 @@ This happens because every `CameraComp` stores an inner OpenGL framebuffer+textu
 +auto size = manager->main_window.size();
  player.add_component<engine::CameraComp>(engine::CameraBuilder()
          .projection_mode(engine::CameraProjection::Perspective)
-         .target({0.0, 0.0, 1.0f})
+         .pitch(0.0f)
+         .yaw(90.0f)
          .fovy(90.0f)
 +++++++++.framebuffer_size(size.x, size.y)
          .build()
@@ -400,7 +402,8 @@ And we can finally attach it to `player`:
 auto size = manager->main_window.size();
 player.add_component<engine::CameraComp>(engine::CameraBuilder()
         .projection_mode(engine::CameraProjection::Perspective)
-        .target({0.0, 0.0, 1.0f})
+         .pitch(0.0f)
+         .yaw(90.0f)
         .fovy(90.0f)
         .framebuffer_size(size.x, size.y)
 ------> .present_shader(get_shader("camera_present.glsl"))

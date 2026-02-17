@@ -30,12 +30,14 @@ void TestScene::on_create() {
     auto size = manager->main_window.size();
     player.add_component<engine::CameraComp>(engine::CameraBuilder()
              .projection_mode(engine::CameraProjection::Perspective)
-             .target({0.0, 0.0, 1.0f})
+             .pitch(0.0f) // degrees - wraps around -180° - 180°
+             .yaw(90.0f) // degrees - wraps around 0° - 360°
              .fovy(90.0f)
              .framebuffer_size(size.x, size.y)
              .present_shader(get_shader("camera_present.glsl"))
              .build()
              );
+
     }
 
 void TestScene::on_update(float dt) {

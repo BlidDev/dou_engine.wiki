@@ -7,3 +7,4 @@ Here you'll (hopefully) find everything you need to know about Dou. If by any ch
     - [Running your first app](<First Project>)
     - [Rendering a triangle](<First Triangle>)
     - [Adding FPS controls (Lua)](<FPS Controller>)
+    - [Adding FPS controls (C++)](<FPS Controller (Native)>)
