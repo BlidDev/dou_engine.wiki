@@ -328,20 +328,7 @@ cube2.add_component<engine::PhysicsBodyComp>(engine::PhysicsBodyBuilder()
 And we get the same behaviour as the native method.
 
 ### Stuck?
-Here's the full code in case something didn't work out:
-
-**include**\
-└ [`test_scene.h`](code/first_triangle/include/test_scene.h)\
-**res**\
-├ [`basic.glsl`](code/first_triangle/res/basic.glsl)\
-├ [`camera_present.glsl`](code/first_triangle/res/camera_present.glsl)\
-└ [`quad_tex.sff`](code/first_triangle/res/quad_tex.sff)\
-└ [`cube.sff`](code/adding_physics/cube.sff)\
-└ [`fps_controller.lua`](code/adding_physics/fps_controller.lua)\
-└ [`util.lua`](code/fps_controller/res/util.lua)\
-**src**\
-├ [`main.cpp`](code/adding_physics/main.cpp)\
-└ [`test_scene.cpp`](code/adding_physics/test_scene.cpp)
+Here's the [full app code](../../blob/master/tutorials/) in case something didn't work out.
 
 ## What's next?
 

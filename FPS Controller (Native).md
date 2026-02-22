@@ -154,19 +154,7 @@ Now if everything compiled and run correctly you should have a result like this:
 
 
 ### Stuck?
-Here's the full code in case something didn't work out:
-
-**include**\
-└ [`test_scene.h`](code/first_triangle/include/test_scene.h)\
-└ [`fps_ctrl.h`](code/fps_controller_native/include/fps_ctrl.h)\
-**res**\
-├ [`basic.glsl`](code/first_triangle/res/basic.glsl)\
-├ [`camera_present.glsl`](code/first_triangle/res/camera_present.glsl)\
-└ [`quad_tex.sff`](code/first_triangle/res/quad_tex.sff)\
-**src**\
-├ [`main.cpp`](code/fps_controller/src/main.cpp)\
-└ [`test_scene.cpp`](code/fps_controller/src/test_scene.cpp)\
-└ [`fps_ctrl.cpp`](code/fps_controller_native/src/fps_ctrl.cpp)
+Here's the [full app code](tuturials/) in case something didn't work out.
 
 
 ---

@@ -212,6 +212,7 @@ int engine::on_start(engine::SceneManager* manager) {
 
     // Initial setup
     set_clear_flags(manager->render_data, GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    set_layer_depth(manager->render_data, 0, true);
 
     // Shader setup
     manager->register_shader("res/basic.glsl");
@@ -246,6 +247,7 @@ int engine::on_start(engine::SceneManager* manager) {
 
     // Initial setup
     set_clear_flags(manager->render_data, GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    set_layer_depth(manager->render_data, 0, true);
 
     // Mesh setup
     manager->register_mesh("triangle",engine::MeshBuilder()
@@ -376,3 +378,11 @@ Paths:
  Scripts:
    - foo/bar/f
 ```
+
+### Stuck?
+Here's the [full app code](../../blob/master/tutorials/) in case something didn't work out.
+
+
+
+---
+We can now control the camera and move around the scene, next thing to do it to [add physics](<Adding Physics>), see you there!

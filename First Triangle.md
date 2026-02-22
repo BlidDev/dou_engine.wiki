@@ -28,6 +28,7 @@ int engine::on_start(engine::SceneManager* manager) {
 
     // Initial setup
     set_clear_flags(manager->render_data, GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    set_layer_depth(manager->render_data, 0, true);
     make_default_ubos(manager);
 
 
@@ -44,6 +45,8 @@ Now that's a lot of new stuff so let's break it down:
 * `engine::set_input_window`: Dou's input system is `GLFW` based so in order to use Dou's input functions we first need to set a window pointer to focus on.
 
 * `set_clear_flags`: This get's a little be involved in how OpenGL works but it basically tell Dou which buffers to clean every frame. All of our **global** (i.e. for all scenes) rendering setting are stored in the `manager->render_data` object which we pass to the function.
+
+* `set_layer_depth`: By default, Dou has 16 available layers to render to. We're only interested in 0 for now. Calling `set_layer_depth` tells OpenGL whether to perform 3D depth testing on that layer - this isn't really relevant now but would be helpful in later tutorials.
 
 * `make_default_ubos`: Without getting too technical, this functions allocates memory in the GPU for our shaders to use later down the road.
 
@@ -174,6 +177,7 @@ int engine::on_start(engine::SceneManager* manager) {
 
     // Initial setup
     engine::set_clear_flags(manager->render_data, GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    set_layer_depth(manager->render_data, 0, true);
 
 --> // Shader setup
 --> manager->register_shader("res/basic.glsl");
@@ -478,6 +482,8 @@ void TestScene::on_update(float dt) {
 
 Now you're probably asking what's `CAMERA_MESH`, it's the essentially the mesh we want to paint our camera texture onto, or which VAO to bind in OpenGL terms.
 
+>**_NOTE:_** Dou also comes with a default registered 'present' rectangle called `DefaultDisplayQuad` but this tutorial will cover how to define your own.
+
 So we need to register a new mesh for our camera:
 
 ```C++
@@ -537,18 +543,8 @@ So, after doing allllll of that we can see this result being shown
 
 ![first_window](screenshots/first_triangle_final)
 
-#### Stuck?
-Feel free to check out the full app code:
-
-**include**\
-└ [`test_scene.h`](code/first_triangle/include/test_scene.h)\
-**res**\
-├ [`basic.glsl`](code/first_triangle/res/basic.glsl)\
-├ [`camera_present.glsl`](code/first_triangle/res/camera_present.glsl)\
-└ [`quad_tex.sff`](code/first_triangle/res/quad_tex.sff)\
-**src**\
-├ [`main.cpp`](code/first_triangle/src/main.cpp)\
-└ [`test_scene.cpp`](code/first_triangle/src/test_scene.cpp)
+### Stuck?
+Here's the [full app code](../../blob/master/tutorials/) in case something didn't work out.
 
 ---
 Nice isn't it? Well, not really, so let's ramp things up with a [FPS controller](<FPS Controller>).
