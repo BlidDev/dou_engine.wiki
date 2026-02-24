@@ -385,4 +385,5 @@ Here's the [full app code](../../blob/master/tutorials/) in case something didn'
 
 
 ---
-We can now control the camera and move around the scene, next thing to do it to [add physics](<Adding Physics>), see you there!
+Now that we can edit and manage and edit our scene and project much more easily, it's time to dive deeper into [entity hierarchy](<Entity Hierarchy>) and do some really cool stuff:)
+

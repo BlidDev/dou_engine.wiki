@@ -10,7 +10,7 @@ In the [last tutorial](<FPS Controller>), we used `transform.translate` in order
 
 In order to properly check if physics work we first need a playground, and this triangle won't do. Let's add floor slab we can stand on.
 
-1. Copy the contents of [this file](code/adding_physics/cube.sff) as `res/cube.sff`.
+1. Copy the contents of [this file](../../blob/master/tutorials/adding_physics/res/cube.sff) as `res/cube.sff`.
 
 2. Register it:
     ```C++
