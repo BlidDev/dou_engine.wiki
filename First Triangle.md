@@ -137,9 +137,10 @@ out vec4 frag_color;
 
 struct Material {
     vec3 ambient;
-    vec3 diffuse;
-    vec3 specular;
-    float shininess;
+    //vec3 diffuse;
+    //vec3 specular;
+    //float shininess;
+    ///vec2 tex_repeat;
 };
 
 
@@ -158,7 +159,7 @@ Now I bet you noticed a lot of weird things so let's go over them:
 
 - `model`: Not really anything special but notice that the Dou's naming convention for the object transform matrix is `model`.
 
-- The `Material` struct: Every renderable object in Dou comes with a `Material` object uniform called `material`. Even though we're not using the full potential of this struct in this shader it is necessary to include it.
+- The `Material` struct: Every renderable object in Dou has a material object that can be accessed with the default `uniform Material material` uniform set by Dou. As you can see it is also necessary to define the actual struct type; You'll also notice that everything besides `ambient` is commented out - this is because we only need to declare the fields we'll be actually using, I wrote down the rest of them however so you'll know what's available.
 
 
 
@@ -365,7 +366,7 @@ void main() {
 
     vec4 pos = model * vec4(aPos,1.0);
     pos.x /= ratio;
-	gl_Position = pos;
+    gl_Position = pos;
     tex_coord = aTex;
 }
 
@@ -385,7 +386,10 @@ void main() {
 
 ```
 
-Nothing new here really besides the Dou built in `uniform ratio` representing the screen width to height ratio. We're passing this raw variable so we don't have to use the `projection` and `view` matrices which in this case are kind of an overkill.
+Nothing new here really besides the Dou built in `uniform ratio` representing the screen width to height ratio. We're passing this raw variable so we don't have to use the `projection` and `view` matrices which in this case are kind of an overkill. Another thing is `texture_sample` a default Dou uniform with the texture data of the object.
+
+
+> **_NOTE:_** The camera shader doesn't have a `uniform Material material` as the render mesh is global and not attached to any entity.
 
 Now let's register it:
 ```C++

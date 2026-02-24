@@ -66,7 +66,7 @@ out vec4 frag_color;
 
 in vec2 tex_coord;
 
-uniform sampler2D texture_sample;
+uniform sampler2D texture_sample; // <------- Default texture uniform set by Dou
 
 void main() {
     frag_color = texture(texture_sample, tex_coord);
@@ -112,7 +112,41 @@ And now our app should look like this:
 
 ![upsidedown](screenshots/fella_good)
 
+### Texture Repeat
+Another nice option the OpenGL renderer provides is the ability to control the repeating of the texture on each axis. This can be controlled using the `tex_repeat` field in the `Material` class, it is set to `(1.0f,1.0f)` by default and can be changed like so:
+
+```C++
+triangle.add_component<engine::ModelComp>(get_mesh("quad_tex"), engine::MaterialBuilder()
+                                          .set_texture(get_texture("fella.png")) 
+                      ------------------> .set_tex_repeat({2.0f, 3.0f})
+                                          .set_shader(get_shader("textured.glsl"))
+```
+
 ---
+
+The only thing left to do is to actually apply it in our shader:
+```glsl
+// textured.glsl
+@FRAGMENT
+#version 330 core
+out vec4 frag_color;
+
+in vec2 tex_coord;
+
+struct Material {    // <--------
+    vec2 tex_repeat; // <-------- Class declaration
+};                   // <--------
+
+uniform sampler2D texture_sample;
+uniform Material material; // <-------- Default set by the engine
+
+void main() {                          // Applying vvvvvvvvvvvvvvvvvvvvv
+    frag_color = texture(texture_sample, tex_coord * material.tex_repeat);
+}
+```
+
+Now if we run it we can see this:
+![repeated](pics/repeated_fella)
 
 ### Stuck?
 Here's the [full app code](../../blob/master/tutorials/) in case something didn't work out.

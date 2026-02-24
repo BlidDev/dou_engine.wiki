@@ -51,7 +51,7 @@ void TestScene::on_create() {
 }
 ```
 
-And finally you should have a `test_scene.scene` file to read from.
+And finally you should have a  [`test_scene.scene`](../../blob/master/tutorials/scene_files/res/)file to read from.
 
 ### Implementing hierarchy 
 Take a look at our scene:
