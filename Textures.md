@@ -27,7 +27,7 @@ Next step is to change our `triangle`'s mesh, every `Mesh` in Dou needs texture 
 Luckily, we already registered another mesh perfectly fit for this job `quad_tex`, if you take a look at the `quad_tex.sff` file we can see `POS TEX` under `@FORMAT`, which tells the engine to interpret the vertices with texture coordinates in mind.<br> Knowing that, let's move to `test_scene.cpp` and change our `ModelComp` code to:
 ```C++
 triangle.add_component<engine::ModelComp>(
-get_mesh("quad_tex"), engine::MaterialBuilder()
+get_mesh("quad_tex"), engine::MaterialBuilder() <--------------
   .set_texture(get_texture("fella.png")) // no need to use real path
   .set_shader(get_shader("basic.glsl"))
   );
@@ -37,9 +37,107 @@ Now, if you'll try to run this now you'd only see a black square. This is becaus
 
 
 ### Texture shader
-Writing a shader in Dou is very similar to vanilla `GLSL` but there are a few predefined stuff, take a look at `res/textured.glsl`:
+Coming from [the last tutorial](<First Triangle>) our mesh rendering shader `basic.glsl` should look like so:
+```GLSL   
+// res/basic.glsl
+@VERTEX
+#version 330 core
+layout (location = 0) in vec3 aPos;
 
-```GLSL
+layout (std140) uniform Matrices{
+    mat4 projection;
+    mat4 view;
+};
+
+uniform mat4 model;
+void main() {
+	gl_Position = projection *  view * model * vec4(aPos, 1.0f);
+}
+
+
+@FRAGMENT
+#version 330 core
+out vec4 frag_color;
+
+
+struct Material {
+    vec3 ambient;
+    //vec3 diffuse;
+    //vec3 specular;
+    //float shininess;
+    //bool is_textured;
+    //vec2 tex_repeat;
+};
+
+
+uniform Material material;
+
+void main() {
+    frag_color = vec4(material.ambient, 1.0f);
+}
+```
+Now, if you know a bit about `GLSL` you know that in order to render textures we need the following:
+
+- Retrieve the texture coordinates from the vertex data given to the shader
+- Have a `sampler2D` object that points at the texture data
+- Call `texture()` to extract the necessary color from the texture.
+
+Let's start by getting our texture coordinates and sending them to the fragment shader:
+```glsl
+@VERTEX
+#version 330 core
+layout (location = 0) in vec3 aPos;
+layout (location = 1) in vec2 aTex;
+...
+out vec2 tex_coord;
+...
+void main() {
+	gl_Position = projection *  view * model * vec4(aPos, 1.0f);
+    tex_coord = aTex; <-------------
+}
+...
+@FRAGMENT
+
+in vec2 tex_coord;
+```
+
+Now let's get the texture data with:
+```glsl
+...
+@FRAGMENT
+...
+uniform sampler2D texture_sample; <----------
+uniform Material material;
+```
+
+`texture_sample` is a predefined uniform set by Dou with the texture data assigned to the given object.
+
+Last step is to call `texture()` if necessary:
+```glsl
+...
+@FRAGMENT
+
+struct Material {
+    vec3 ambient;
+    //vec3 diffuse;
+    //vec3 specular;
+    //float shininess;
+    vec2 tex_repeat;  <--------- We use these now
+    bool is_textured; <--------- We use these now
+};
+...
+
+
+void main() {
+    frag_color = vec4(material.ambient, 1.0f);
+
+    if (material.is_textured)
+        frag_color *= texture(texture_sample, tex_coord * material.tex_repeat);
+}
+```
+Notice how we try to extract the color from the `sampler2D` only if the object is textured - this will allow this shader to act as a "one-size-fits-all".
+<br>Doing all of that will result with our shader looking like this:
+```glsl
 @VERTEX
 #version 330 core
 layout (location = 0) in vec3 aPos;
@@ -50,41 +148,38 @@ layout (std140) uniform Matrices{
     mat4 view;
 };
 
+out vec2 tex_coord;
 uniform mat4 model;
 
-out vec2 tex_coord;
+
 void main() {
 	gl_Position = projection *  view * model * vec4(aPos, 1.0f);
     tex_coord = aTex;
 }
 
 
-
 @FRAGMENT
 #version 330 core
+in vec2 tex_coord;
 out vec4 frag_color;
 
-in vec2 tex_coord;
 
-uniform sampler2D texture_sample; // <------- Default texture uniform set by Dou
+struct Material {
+    vec3 ambient;
+    vec2 tex_repeat;
+    bool is_textured;
+};
+
+
+uniform sampler2D texture_sample;
+uniform Material material;
 
 void main() {
-    frag_color = texture(texture_sample, tex_coord);
+    frag_color = vec4(material.ambient, 1.0f);
+
+    if (material.is_textured)
+        frag_color *= texture(texture_sample, tex_coord * material.tex_repeat);
 }
-```
-
-Now let's register and use it:
-```C++
-// main.cpp
-manager->register_shader("res/textured.glsl");
-
-
-// test_scene.cpp
-
-triangle.add_component<engine::ModelComp>(get_mesh("quad_tex"), engine::MaterialBuilder()
-                      .set_texture(get_texture("fella.png")) 
-                      .set_shader(get_shader("textured.glsl")) <---------
-                      );
 ```
 
 And if we run the code we get something like this:
@@ -101,7 +196,7 @@ triangle.add_component<engine::TransformComp>(engine::TransformBuilder()
         );
 ```
 
-Now for the second problem, our textured is flipped because of how `stbimage` (the image loading library Dou uses) reads data from images flipped by default. To change it we can simple change our texture registration to:
+Now for the second problem, our textured is flipped because of how `stbimage` (the image loading library Dou uses) reads data from images flipped by default. To change it we can simply change our texture registration to:
 
 ```Cpp
 // Texture setup                           vvvvv flip_vertically_on_load

@@ -140,7 +140,8 @@ struct Material {
     //vec3 diffuse;
     //vec3 specular;
     //float shininess;
-    ///vec2 tex_repeat;
+    //bool is_textured;
+    //vec2 tex_repeat;
 };
 
 
@@ -159,7 +160,7 @@ Now I bet you noticed a lot of weird things so let's go over them:
 
 - `model`: Not really anything special but notice that the Dou's naming convention for the object transform matrix is `model`.
 
-- The `Material` struct: Every renderable object in Dou has a material object that can be accessed with the default `uniform Material material` uniform set by Dou. As you can see it is also necessary to define the actual struct type; You'll also notice that everything besides `ambient` is commented out - this is because we only need to declare the fields we'll be actually using, I wrote down the rest of them however so you'll know what's available.
+- The `Material` struct: Every renderable object in Dou has a material object that can be accessed with the default `uniform Material material` uniform set by Dou. As you can see it is also necessary to define the actual struct type; You'll also notice that everything besides `ambient` is commented out - this is because we only need to declare the fields we'll be actually using, I wrote down the rest of them to show everything available.
 
 
 
