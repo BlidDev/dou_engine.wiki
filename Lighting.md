@@ -5,13 +5,13 @@ Dou Engine does include a lighting engine, however, it's still in very early sta
 
 
 ## Beautifying our scene
-Continuing from [last tutorial](<Hierarchy>), our scene should look like so:
+Continuing from [last tutorial](<Entity Hierarchy>), our scene should look like so:
 ![pickup](pics/pickup.gif)
 
 Now this is pretty nice but if we want to actually introduce lighting it's time to up our game a little. <br> First of all let's register some new textures by putting them in our `res/textures` folder:
 
 ![brick](pics/brick.png) ![grass](pics/grass.png)
-<br> `res/textures/brick.png`  ------------ `res/textures/grass.png`
+<br> `res/textures/brick.png`               `res/textures/grass.png`
     
 Now replace you `res/test_scene.scene` file [with this](../../blob/master/tutorials/lighting/res/test_scene_unlit.scene) and you should be left off with this scene:
 
@@ -28,7 +28,7 @@ Ok our scene is has a lot more going on but it's still unlit, the first step to 
 
 ## Using A Lighting Shader
 
-The shader is where all the magic calculations happen, and shaders meant to simulate lighting are usually very long, especially when taking engine specific stuff into account. Dou attempts to make that process easier by offering a built-in lighting shader. <br>This default shader isn't registered by default and needs to be initiated with this line:
+The shader is where all the magic calculations happen, and shaders meant to simulate lighting are usually very long, especially when taking engine specific stuff into account. Dou attempts to make that process easier by offering a built-in lighting shader. <br>This shader isn't registered by default and needs to be initiated with this line:
 ```C++
 // src/main.cpp
 int engine::on_start(engine::SceneManager* manager) {
@@ -115,7 +115,7 @@ Now if we run we can see this result:
 ![ohdear](screenshots/dirlight)
 
 Much better, we can now clearly see what direction the light is coming from, this lets us tell the border of each cube face much easier.<br>
-Not that the scene looks pretty gloomy right now because we chose to keep `Ambient: 0.0` meaning we no longer get that initial strength boost, feel free to play around with it.
+Note that the scene looks pretty gloomy right now because we chose to keep `Ambient: 0.0` meaning our `DirLight` doesn't that initial strength boost, feel free to play around with it.
 
 
 ### Point Light (PntLight)
