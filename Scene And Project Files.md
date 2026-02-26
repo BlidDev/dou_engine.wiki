@@ -182,13 +182,13 @@ Let's start by creating a new file called `res/test_project.prj` and write them 
 Project Name: TestProject
 Paths:
   Shaders:
-    - res
+    - res/shaders
   Textures:
-    - res
+    - res/textures
   Meshes:
-    - res
+    - res/meshes
   Scripts:
-    - res
+    - res/scripts
 Layers:
   Layer 0:
     Depth Test: true
@@ -304,13 +304,13 @@ Finally, in order to make this work we need to:
      Scenes: # <--------
        - res # <--------
      Shaders:
-       - res
+       - res/shaders
      Textures:
-       - res
+       - res/textures
      Meshes:
-       - res
+       - res/meshes
      Scripts:
-       - res
+       - res/scripts
     Layers:
       Layer 0:
         Depth Test: true
@@ -347,36 +347,38 @@ The final node to talk about is `Root Path`, this node tells Dou what path to at
 
 ```yaml
 Project Name: TestProject
-Root Path: foo/bar # <---------
+Root Path: res # <-------
 Paths:
- Scenes:
-   - a
- Shaders:
-   - b
-   - c
- Textures:
-   - d
- Meshes:
-   - e
- Scripts:
-   - f
+  Shaders:
+    - shaders
+  Textures:
+    - textures
+  Meshes:
+    - meshes
+  Scripts:
+    - scripts
+Layers:
+  Layer 0:
+    Depth Test: true
+    Wireframe Mode: false
 ```
 
 Would be the same as:
 ```yaml
 Project Name: TestProject
 Paths:
- Scenes:
-   - foo/bar/a
- Shaders:
-   - foo/bar/b
-   - foo/bar/c
- Textures:
-   - foo/bar/d
- Meshes:
-   - foo/bar/e
- Scripts:
-   - foo/bar/f
+  Shaders:
+    - res/shaders
+  Textures:
+    - res/textures
+  Meshes:
+    - res/meshes
+  Scripts:
+    - res/scripts
+Layers:
+  Layer 0:
+    Depth Test: true
+    Wireframe Mode: false
 ```
 
 ### Stuck?
