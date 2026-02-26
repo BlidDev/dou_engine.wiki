@@ -10,15 +10,16 @@ To clear things up, in order to follow this tutorial your setup should look like
 ```Yaml
 # Project file
 Project Name: TestProject
+Root Path: res # <-------
 Paths:
- Shaders:
-   - res
- Textures:
-   - res
- Meshes:
-   - res
- Scripts:
-   - res
+  Shaders:
+    - shaders
+  Textures:
+    - textures
+  Meshes:
+    - meshes
+  Scripts:
+    - scripts
 Layers:
   Layer 0:
     Depth Test: true
