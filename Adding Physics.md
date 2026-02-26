@@ -10,7 +10,7 @@ In the [last tutorial](<FPS Controller>), we used `transform.translate` in order
 
 In order to properly check if physics work we first need a playground, and this triangle won't do. Let's add floor slab we can stand on.
 
-1. Copy the contents of [this file](../../blob/master/tutorials/adding_physics/res/meshes/cube.sff) as `res/meshes/cube.sff`.
+1. Copy the contents of [this file](https://github.com/BlidDev/dou_engine/tree/main/tutorials/adding_physics/res/meshes/cube.sff) as `res/meshes/cube.sff`.
 
 2. Register it:
     ```C++
@@ -328,7 +328,7 @@ cube2.add_component<engine::PhysicsBodyComp>(engine::PhysicsBodyBuilder()
 And we get the same behaviour as the native method.
 
 ### Stuck?
-Here's the [full app code](../../blob/master/tutorials/) in case something didn't work out.
+Here's the [full app code](https://github.com/BlidDev/dou_engine/tree/main/tutorials) in case something didn't work out.
 
 ## What's next?
 

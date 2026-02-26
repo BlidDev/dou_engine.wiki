@@ -13,7 +13,7 @@ Now this is pretty nice but if we want to actually introduce lighting it's time 
 ![brick](pics/brick.png) ![grass](pics/grass.png)
 <br> `res/textures/brick.png`               `res/textures/grass.png`
     
-Now replace you `res/test_scene.scene` file [with this](../../blob/master/tutorials/lighting/res/test_scene_unlit.scene) and you should be left off with this scene:
+Now replace you `res/test_scene.scene` file [with this](https://github.com/BlidDev/dou_engine/tree/main/tutorials/lighting/res/test_scene_unlit.scene) and you should be left off with this scene:
 
 ![unlit](screenshots/unlit_scene)
 
@@ -329,4 +329,4 @@ With all of this combined you should get the following result:
 ![flashlight](pics/flashlight.gif)
 
 ### Stuck?
-Here's the [full app code](../../blob/master/tutorials/) in case something didn't work out.
+Here's the [full app code](https://github.com/BlidDev/dou_engine/tree/main/tutorials) in case something didn't work out.

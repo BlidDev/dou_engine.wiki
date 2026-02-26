@@ -549,7 +549,7 @@ So, after doing allllll of that we can see this result being shown
 ![first_window](screenshots/first_triangle_final)
 
 ### Stuck?
-Here's the [full app code](../../blob/master/tutorials/) in case something didn't work out.
+Here's the [full app code](https://github.com/BlidDev/dou_engine/tree/main/tutorials) in case something didn't work out.
 
 ---
 Nice isn't it? Well, not really, so let's ramp things up with a [FPS controller](<FPS Controller>).

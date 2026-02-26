@@ -382,7 +382,7 @@ Layers:
 ```
 
 ### Stuck?
-Here's the [full app code](../../blob/master/tutorials/) in case something didn't work out.
+Here's the [full app code](https://github.com/BlidDev/dou_engine/tree/main/tutorials) in case something didn't work out.
 
 
 

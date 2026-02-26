@@ -154,7 +154,7 @@ Now if everything compiled and run correctly you should have a result like this:
 
 
 ### Stuck?
-Here's the [full app code](tuturials/) in case something didn't work out.
+Here's the [full app code](https://github.com/BlidDev/dou_engine/tree/main/tutorials) in case something didn't work out.
 
 
 ---

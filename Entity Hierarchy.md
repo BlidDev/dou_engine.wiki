@@ -52,7 +52,7 @@ void TestScene::on_create() {
 }
 ```
 
-And finally you should have a  [`test_scene.scene`](../../blob/master/tutorials/scene_files/res/)file to read from.
+And finally you should have a  [`test_scene.scene`](https://github.com/BlidDev/dou_engine/tree/main/tutorials/scene_files/res/)file to read from.
 
 ### Implementing hierarchy 
 Take a look at our scene:
@@ -209,7 +209,7 @@ And now if we run we can see this behavior:
 ![pickup](pics/pickup.gif)
 
 ### Stuck?
-Here's the [full app code](../../blob/master/tutorials/) in case something didn't work out.
+Here's the [full app code](https://github.com/BlidDev/dou_engine/tree/main/tutorials) in case something didn't work out.
 
 ---
 I hope this little example showed you just how powerful hierarchy can get. In the next chapters we're gonna beautify our scene and start experimenting with [lighting](<Lighting>), hope you're exited:)

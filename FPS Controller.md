@@ -38,14 +38,14 @@ int engine::on_start(engine::SceneManager* manager) {
 
 ```
 
-Ok nice but what's `util_path`? This is a path to a utility file that Dou then loads all the variable inside of to the global environment, making it available for all scripts. This is where we'd store our `KeyboardKey` enum for example. It's possible to write your own but for now you'd be better off saving the [default one](../../blob/master/tutorials/GLOBAL_RES/util.lua) to `res/util.lua` and change the line to:
+Ok nice but what's `util_path`? This is a path to a utility file that Dou then loads all the variable inside of to the global environment, making it available for all scripts. This is where we'd store our `KeyboardKey` enum for example. It's possible to write your own but for now you'd be better off saving the [default one](https://github.com/BlidDev/dou_engine/tree/main/tutorials/GLOBAL_RES/util.lua) to `res/util.lua` and change the line to:
 ```C++
 engine::LuaManager::init("res/util.lua");
 ```
 
 > <span style="color:yellow">**_NOTE:_** While it's technically possible to keep `util_path` empty I'd highly recommend loading a util file as it makes things much easier.</span>
 
-> <span style="color:LightGreen">**_(another) NOTE:_** If you're using a Lua LSP of any kind Dou ships with a [stub file](../../blob/master/res/engine_defs.lua), putting this file in your project directory would automatically make you LSP aware of Dou's functions and structs reducing errors and enabling code suggestions.</span>
+> <span style="color:LightGreen">**_(another) NOTE:_** If you're using a Lua LSP of any kind Dou ships with a [stub file](https://github.com/BlidDev/dou_engine/tree/main/res/engine_defs.lua), putting this file in your project directory would automatically make you LSP aware of Dou's functions and structs reducing errors and enabling code suggestions.</span>
 
 Ok great we now have a functioning `LuaManager` in our program so let's get to the interesting part.
 
@@ -196,7 +196,7 @@ Now if everything compiled and ran correctly you should have a result like this:
 
 
 ### Stuck?
-Here's the [full app code](../../blob/master/tutorials/) in case something didn't work out.
+Here's the [full app code](https://github.com/BlidDev/dou_engine/tree/main/tutorials) in case something didn't work out.
 
 
 
