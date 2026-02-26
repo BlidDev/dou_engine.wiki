@@ -114,7 +114,7 @@ When it comes to resources, Dou has a cache for all unique assets in the program
 
 First, let's create a basic Dou shader:
 ```GLSL
-// res/basic.glsl
+// res/shaders/basic.glsl
 @VERTEX
 #version 330 core
 layout (location = 0) in vec3 aPos;
@@ -182,7 +182,7 @@ int engine::on_start(engine::SceneManager* manager) {
     set_layer_depth(manager->render_data, 0, true);
 
 --> // Shader setup
---> manager->register_shader("res/basic.glsl");
+--> manager->register_shader("res/shaders/basic.glsl");
 --> engine::make_default_ubos(manager);
 
 
@@ -219,7 +219,7 @@ A mesh is basically a wrapper for OpenGL's VBO, VAO and EBO. So let's dive in.
 ...
 
 // Shader setup
-manager->register_shader("res/basic.glsl");
+manager->register_shader("res/shaders/basic.glsl");
 engine::make_default_ubos(manager);
 
 
@@ -346,7 +346,7 @@ This happens because every `CameraComp` stores an inner OpenGL framebuffer+textu
 
 Ok, last thing, we need to call `CameraBuilder::present_shader`. Because we're storing a texture on every camera it is also necessary to tell OpenGL _how_ we want to present it on a mesh, i.e. a shader. This is how we can do post processing but for now we'll keep things simple. 
 
-First let's write a `res/camera_present.glsl`
+First let's write a `res/shaders/camera_present.glsl`
 
 ```GLSL
 @VERTEX
@@ -398,8 +398,8 @@ Now let's register it:
 int engine::on_start(engine::SceneManager* manager) {
 ...
     // Shader setup
-    manager->register_shader("res/basic.glsl");
-    manager->register_shader("res/camera_present.glsl");
+    manager->register_shader("res/shaders/basic.glsl");
+    manager->register_shader("res/shaders/camera_present.glsl");
     engine::make_default_ubos(manager);
 ...
 }
@@ -508,7 +508,7 @@ int engine::on_start(engine::SceneManager* manager) {
 
 As you can see we still didn't actually passed any `Mesh` data into `register_mesh`, that's because this time we want to create an `.sff` mesh file instead of using Dou's very limited built in vertex data.
 
-So let's create a `res/quad_tex.sff` and write the data like so:
+So let's create a `res/meshes/quad_tex.sff` and write the data like so:
 
 ```python
 @NAME
@@ -531,7 +531,7 @@ This file describes a super simple quad with texture coordinates. After adding t
 
 ```C++
 // src/main.cpp
-manager->register_mesh("quad_tex", mesh_from_file("res/quad_tex.sff"));
+manager->register_mesh("quad_tex", mesh_from_file("res/meshes/quad_tex.sff"));
 
 // src/test_scene.cpp
 

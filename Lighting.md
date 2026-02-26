@@ -8,10 +8,10 @@ Dou Engine does include a lighting engine, however, it's still in very early sta
 Continuing from [last tutorial](<Hierarchy>), our scene should look like so:
 ![pickup](pics/pickup.gif)
 
-Now this is pretty nice but if we want to actually introduce lighting it's time to up our game a little. <br> First of all let's register some new textures by putting them in our `res` folder:
+Now this is pretty nice but if we want to actually introduce lighting it's time to up our game a little. <br> First of all let's register some new textures by putting them in our `res/textures` folder:
 
 ![brick](pics/brick.png) ![grass](pics/grass.png)
-<br> `res/brick.png`  ------------------------- `res/grass.png`
+<br> `res/textures/brick.png`  ------------ `res/textures/grass.png`
     
 Now replace you `res/test_scene.scene` file [with this](../../blob/master/tutorials/lighting/res/test_scene_unlit.scene) and you should be left off with this scene:
 

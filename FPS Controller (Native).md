@@ -96,7 +96,7 @@ int engine::on_start(engine::SceneManager* manager) {
     manager->register_mesh("triangle",engine::MeshBuilder()
                            .vertices(engine::P_TRIANGLE, engine::P_TRIANGLE_S)
                            );
-    manager->register_mesh("quad_tex", mesh_from_file("res/quad_tex.sff"));
+    manager->register_mesh("quad_tex", mesh_from_file("res/meshes/quad_tex.sff"));
 
 
     // Action setup

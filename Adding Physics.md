@@ -10,7 +10,7 @@ In the [last tutorial](<FPS Controller>), we used `transform.translate` in order
 
 In order to properly check if physics work we first need a playground, and this triangle won't do. Let's add floor slab we can stand on.
 
-1. Copy the contents of [this file](../../blob/master/tutorials/adding_physics/res/cube.sff) as `res/cube.sff`.
+1. Copy the contents of [this file](../../blob/master/tutorials/adding_physics/res/meshes/cube.sff) as `res/meshes/cube.sff`.
 
 2. Register it:
     ```C++
@@ -21,8 +21,8 @@ In order to properly check if physics work we first need a playground, and this 
         manager->register_mesh("triangle",engine::MeshBuilder()
                                .vertices(engine::P_TRIANGLE, engine::P_TRIANGLE_S)
                                );
-        manager->register_mesh("quad_tex", mesh_from_file("res/quad_tex.sff"));
-        manager->register_mesh("cube", mesh_from_file("res/cube.sff"));
+        manager->register_mesh("quad_tex", mesh_from_file("res/meshes/quad_tex.sff"));
+        manager->register_mesh("cube", mesh_from_file("res/meshes/cube.sff"));
         ...
     }
     ```
@@ -149,7 +149,7 @@ The main thing we need to change is working with `physicsbody.velocity` instead 
 So as of the last tutorial the script should look like something like this:
 
 ```Lua
--- res/fps_controller.lua
+-- res/scripts/fps_controller.lua
   
 local trans
 local cam
@@ -296,7 +296,7 @@ Now if we run the game we can see the critical message being printed upon collis
 #### Lua script
 Doing this in lua is really similar to the native method. The only difference here is that instead of a function pointer we specify a script name and a function name to be called.
 
-Begin by writing a new script `res/trigger.lua`:
+Begin by writing a new script `res/scripts/trigger.lua`:
 ```Lua
 -- Keep in mind that e and o are UUIDs rather than Entity
 function inter(e,o)
@@ -311,7 +311,7 @@ end
 Now it's a matter of registering and attaching everything:
 ```C++
 // src/main.cp
-manager->register_script("res/trigger.lua"); 
+manager->register_script("res/scripts/trigger.lua"); 
 
 // src/test_scene.cpp
 

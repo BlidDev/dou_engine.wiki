@@ -51,10 +51,10 @@ Ok great we now have a functioning `LuaManager` in our program so let's get to t
 
 
 ### The FPS controller script
-Begin by adding a `res/fps_controller.lua` script file
+Begin by adding a `res/scripts/fps_controller.lua` script file
 
 ```Lua
--- res/fps_controller.lua
+-- res/scripts/fps_controller.lua
 
 ```
 
@@ -62,7 +62,7 @@ This technically works because every function is optional, but let's do somethin
 We first need to get our `TransformComp` and `CameraComp` object references so let's add an `on_init` function.
 
 ```Lua
--- res/fps_controller.lua
+-- res/scripts/fps_controller.lua
   
 local trans
 local cam
@@ -136,11 +136,11 @@ int engine::on_start(engine::SceneManager* manager) {
     manager->register_mesh("triangle",engine::MeshBuilder()
                            .vertices(engine::P_TRIANGLE, engine::P_TRIANGLE_S)
                            );
-    manager->register_mesh("quad_tex", mesh_from_file("res/quad_tex.sff"));
+    manager->register_mesh("quad_tex", mesh_from_file("res/meshes/quad_tex.sff"));
 
 
     // Script setup
-    manager->register_script("res/fps_controller.lua"); // <----------
+    manager->register_script("res/scripts/fps_controller.lua"); // <----------
 ...
 }
 

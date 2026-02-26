@@ -3,7 +3,7 @@ This is a mini tutorial meant to fit between [First Triangle](<First Triangle>) 
 
 
 ### Registering A Texture
-Registering a textures is almost identical to any other asset registration. Let's start with saving this to `res/fella.png`:
+Registering a textures is almost identical to any other asset registration. Let's start with saving this to `res/textures/fella.png`:
 
 ![fella](pics/fella.png)
 
@@ -13,8 +13,8 @@ Now all that's left to to is register it on `main.cpp`:
 int engine::on_start(engine::SceneManager* manager) {
     ...
 
-    // Texture setup                           vvvvv flip_vertically_on_load
-    manager->register_texture("res/fella.png", false); <----------
+    // Texture setup                                    vvvvv flip_vertically_on_load
+    manager->register_texture("res/textures/fella.png", false); <----------
 
     manager->register_scene<TestScene>("Test");
     manager->set_current("Test");
@@ -39,7 +39,7 @@ Now, if you'll try to run this now you'd only see a black square. This is becaus
 ### Texture shader
 Coming from [the last tutorial](<First Triangle>) our mesh rendering shader `basic.glsl` should look like so:
 ```GLSL   
-// res/basic.glsl
+// res/shaders/basic.glsl
 @VERTEX
 #version 330 core
 layout (location = 0) in vec3 aPos;
@@ -199,8 +199,8 @@ triangle.add_component<engine::TransformComp>(engine::TransformBuilder()
 Now for the second problem, our textured is flipped because of how `stbimage` (the image loading library Dou uses) reads data from images flipped by default. To change it we can simply change our texture registration to:
 
 ```Cpp
-// Texture setup                           vvvvv flip_vertically_on_load
-manager->register_texture("res/fella.png", true); <----------
+// Texture setup                                    vvvvv flip_vertically_on_load
+manager->register_texture("res/textures/fella.png", true); <----------
 ```
 
 And now our app should look like this:
